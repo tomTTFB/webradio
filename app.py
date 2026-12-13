@@ -1,6 +1,5 @@
 from flask import Flask
 from time import time
-import json
 
 app = Flask(__name__)
 
