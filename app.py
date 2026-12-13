@@ -1,5 +1,6 @@
 from flask import Flask
 from time import time
+import json
 
 app = Flask(__name__)
 
@@ -17,7 +18,6 @@ def now_playing(elapsed):
             return i, position
         else:
             position -= duration
-
 
 @app.route("/")
 def hello_world():
