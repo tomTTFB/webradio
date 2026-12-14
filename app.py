@@ -1,12 +1,18 @@
-from flask import Flask
+from flask import Flask, render_template
 from time import time
+import json
 
 app = Flask(__name__)
 
 START = time()
 
-# test song durations
-DURATIONS = [5, 8, 6]
+DURATIONS = []
+
+with open("tracks.json", "r") as f:
+    tracks = json.load(f)
+    
+for i in tracks:
+    DURATIONS.append(i["duration"])
 
 def now_playing(elapsed):
     total = sum(DURATIONS)
@@ -20,13 +26,14 @@ def now_playing(elapsed):
 
 @app.route("/")
 def hello_world():
-    return "Hello World!"
+    return render_template("index.html")
 
 @app.route("/api/now")
 def api():
     elapsed = time() - START
     song, offset = now_playing(elapsed)
-    return {"server_time": time(), "elapsed": elapsed, "song": song, "offset": offset}
+    track = tracks[song]
+    return {"server_time": time(), "elapsed": elapsed, "index": song, "offset": offset, "title": track["title"]}
 
 if __name__ == '__main__':
     app.run()
