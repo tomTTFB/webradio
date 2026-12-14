@@ -33,7 +33,7 @@ def api():
     elapsed = time() - START
     song, offset = now_playing(elapsed)
     track = tracks[song]
-    return {"server_time": time(), "elapsed": elapsed, "index": song, "offset": offset, "title": track["title"]}
+    return {"server_time": time(), "elapsed": elapsed, "index": song, "offset": offset, "title": track["title"], "file": track["file"]}
 
 if __name__ == '__main__':
     app.run()
