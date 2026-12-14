@@ -6,6 +6,9 @@
 <body>
     <h1>WebRadio</h1>
 
+    <p>Currently Playing:</p>
+    <p id="currentlyplaying">N/A</p>
+
     <button id="tune-button">Tune in</button>
     <audio id="player"></audio>
 
@@ -13,6 +16,7 @@
 
         const player = document.getElementById("player")
         const tunebutton = document.getElementById("tune-button")
+        const currentlyplaying = document.getElementById("currentlyplaying")
 
         async function tuneIn() {
             const res = await fetch("/api/now")
@@ -21,6 +25,8 @@
             player.src = "/static/music/" + data.file
             player.currentTime = data.offset
             player.play()
+
+            currentlyplaying.textContent = data.title
         }
 
         tunebutton.addEventListener("click", tuneIn);
