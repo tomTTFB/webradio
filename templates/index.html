@@ -19,11 +19,17 @@
         const currentlyplaying = document.getElementById("currentlyplaying")
 
         async function tuneIn() {
+            const start = performance.now();
             const res = await fetch("/api/now")
             const data = await res.json();
 
             player.src = "/static/music/" + data.file
-            player.currentTime = data.offset
+
+            await new Promise(resolve => player.addEventListener("canplay", resolve, { once: true}));
+            delay = (performance.now() - start) / 1000
+            console.log(delay)
+
+            player.currentTime = data.offset + delay
             player.play()
 
             currentlyplaying.textContent = data.title
