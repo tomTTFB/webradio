@@ -1,22 +1,29 @@
 <html>
 <head>
     <title>WebRadio</title>
+    <link rel="stylesheet" href="/static/css/light.css" id="theme">
 </head>
 
 <body>
-    <h1>WebRadio</h1>
+    <div class="radio">
+        <h1>WebRadio</h1>
 
-    <p>Currently Playing:</p>
-    <p id="currentlyplaying">N/A</p>
+        <b>Currently Playing:</b>
+        <p id="currentlyplaying">N/A</p>
 
-    <button id="tune-button">Tune in</button>
-    <audio id="player"></audio>
+        <p>Volume:</p>
+        <input id="slider" type="range" min="0" max="1" step="0.01" value="0.7">
+
+        <button id="tune-button">Tune in</button>
+        <audio id="player"></audio>
+    </div>
 
     <script>
 
         const player = document.getElementById("player")
         const tunebutton = document.getElementById("tune-button")
         const currentlyplaying = document.getElementById("currentlyplaying")
+        const volume = document.getElementById("slider")
 
         async function tuneIn() {
             const start = performance.now();
@@ -34,6 +41,8 @@
 
             currentlyplaying.textContent = data.title
         }
+
+        volume.addEventListener("input", () => player.volume = volume.value)
 
         tunebutton.addEventListener("click", tuneIn);
         player.addEventListener("ended", tuneIn)
