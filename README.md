@@ -2,6 +2,12 @@
 
 WebRadio is a flask music player app that syncs all listeners song and playback time.
 
+## Demo
+
+Listen to the demo at: <https://webradio.tomttfb.com>
+
+Currently it only has 2 songs from Fallout 4's Diamond City Radio
+
 ## Description
 
 The server saves its start time when it boots and uses each song's length from `tracks.json` to work out where the song would be right now. The page asks `/api/now` for the current song and offset, loads that MP3, jumps to the offset and plays and then asks again when the song ends. It also times how long the request and loading took and adds that onto the offset, so people on slower connections won't end up behind everyone else.
