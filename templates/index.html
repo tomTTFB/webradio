@@ -2,11 +2,15 @@
 <head>
     <title>WebRadio</title>
     <link rel="stylesheet" href="/static/css/light.css" id="theme">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined">
 </head>
 
 <body>
     <div class="radio">
         <h1>WebRadio</h1>
+        <button id="theme-toggle">
+            <span id="them-icon" class="material-symbols-outlined">dark_mode</span>
+        </button>
 
         <b>Currently Playing:</b>
         <p id="currentlyplaying">N/A</p>
@@ -23,7 +27,11 @@
         const player = document.getElementById("player")
         const tunebutton = document.getElementById("tune-button")
         const currentlyplaying = document.getElementById("currentlyplaying")
+        const themeIcon = document.getElementById("theme-icon")
+        const themeToggle = document.getElementById("theme-toggle")
+
         const volume = document.getElementById("slider")
+        player.volume = volume.value
 
         async function tuneIn() {
             const start = performance.now();
@@ -42,8 +50,19 @@
             currentlyplaying.textContent = data.title
         }
 
+        function toggleTheme() {
+            document.body.classList.toggle("dark")
+
+            if (document.body.classList.contains(dark)) {
+                themeIcon.textContent = "light_mode"
+            } else {
+                themeIcon.textContent = "dark_mode"
+            }
+        }
+
         volume.addEventListener("input", () => player.volume = volume.value)
 
+        themeToggle.addEventListener("click", toggleTheme)
         tunebutton.addEventListener("click", tuneIn);
         player.addEventListener("ended", tuneIn)
 
